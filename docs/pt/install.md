@@ -9,6 +9,7 @@ O jeito mais fácil é o [instalador do site](https://firmware.moretes.com/putik
 - Adaptador USB-serial (CH340, CP2102, FT232 ou parecido)
 - Diodo Schottky 1N5819 ou BAT48
 - Resistor de 100 Ω
+- Sem adaptador? Veja como [usar uma ESP32](esp32.md)
 - Fios finos e ferro de solda, ou garras de teste
 
 ## Ligação

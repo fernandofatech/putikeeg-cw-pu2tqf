@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE, DOCS = ROOT / "site", ROOT / "docs"
 URL = "https://firmware.moretes.com/putikeeg-cw-pu2tqf/"
 REPO = "https://github.com/fernandofatech/putikeeg-cw-pu2tqf"
-WIKI = ["start", "buttons", "course", "games", "qso", "keys", "install", "customize", "build", "help"]
+WIKI = ["start", "buttons", "course", "games", "qso", "keys", "install", "esp32", "customize", "build", "help"]
 out, course_file, firmware = map(pathlib.Path, sys.argv[1:4])
 course = json.loads(course_file.read_text())
 version = (ROOT / "firmware/VERSION").read_text().split()[0]
@@ -121,8 +121,7 @@ if out.exists(): shutil.rmtree(out)
 out.mkdir(parents=True)
 shutil.copytree(SITE / "assets", out / "assets")
 shutil.copytree(DOCS / "screens", out / "assets/screens")
-for name in ("fw_download.jpg", "wiring.pt.svg", "wiring.en.svg", "social.png"):
-    if (DOCS / name).exists(): shutil.copy(DOCS / name, out / "assets" / name)
+for file in [DOCS / "fw_download.jpg", DOCS / "social.png", *DOCS.glob("wiring*.svg")]: shutil.copy(file, out / "assets" / file.name)
 shutil.copy(course_file, out / "assets/course.json")
 shutil.copy(firmware, out / "assets/firmware.ihx")
 (out / ".nojekyll").touch()

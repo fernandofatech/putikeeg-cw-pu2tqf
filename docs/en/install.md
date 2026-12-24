@@ -9,6 +9,7 @@ The easiest way is the [installer on the site](https://firmware.moretes.com/puti
 - USB-to-serial adapter (CH340, CP2102, FT232 or similar)
 - 1N5819 or BAT48 Schottky diode
 - 100 Ω resistor
+- No adapter? See how to [use an ESP32](esp32.md)
 - Thin wires and a soldering iron, or test clips
 
 ## Wiring
