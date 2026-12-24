@@ -10,7 +10,7 @@ import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE, DOCS = ROOT / "site", ROOT / "docs"
-URL = "https://fernandofatech.github.io/putikeeg-cw-pu2tqf/"
+URL = "https://firmware.moretes.com/putikeeg-cw-pu2tqf/"
 REPO = "https://github.com/fernandofatech/putikeeg-cw-pu2tqf"
 WIKI = ["start", "buttons", "course", "games", "qso", "keys", "install", "customize", "build", "help"]
 out, course_file, firmware = map(pathlib.Path, sys.argv[1:4])

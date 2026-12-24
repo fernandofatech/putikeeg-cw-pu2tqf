@@ -2,7 +2,7 @@
 
 ## Without compiling
 
-The [installer on the site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/install/) changes this data before the download:
+The [installer on the site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/install/) changes this data before the download:
 
 | Field | Length | Where it appears |
 |---|---|---|

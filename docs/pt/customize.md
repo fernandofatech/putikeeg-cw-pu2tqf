@@ -2,7 +2,7 @@
 
 ## Sem compilar
 
-O [instalador do site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/install/) troca estes dados antes de gravar:
+O [instalador do site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/install/) troca estes dados antes de gravar:
 
 | Campo | Tamanho | Onde aparece |
 |---|---|---|

@@ -1,11 +1,11 @@
 # CW Trainer by PU2TQF
 
-[Português](README.pt-BR.md) · **[Site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/)** · [Free course](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/course/) · [Install](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/install/) · [Wiki](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/wiki/)
+[Português](README.pt-BR.md) · **[Site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/)** · [Free course](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/course/) · [Install](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/install/) · [Wiki](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/wiki/)
 
 ![The trainer with the callsign on its screen](docs/social.png)
 
 New firmware for the PuTiKeeg CW Trainer (board `CW_MINI_V2.0D`) that teaches Morse code from zero to your first
-contact, in English and Portuguese. It runs [in the browser](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/trainer/) too, so you can try it before you open
+contact, in English and Portuguese. It runs [in the browser](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/trainer/) too, so you can try it before you open
 anything.
 
 <p><img src="docs/screens/en/home_continue.png" width="24%" alt="Home screen"> <img src="docs/screens/en/listen_grid.png" width="24%" alt="Listening exercise"> <img src="docs/screens/en/qso_01.png" width="24%" alt="Simulated contact"> <img src="docs/screens/en/game_world.png" width="24%" alt="Around the world game"></p>
@@ -26,7 +26,7 @@ anything.
 
 ## Install
 
-The [web installer](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/install/) adds your callsign, name, city, radio and antenna and writes everything from Chrome
+The [web installer](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/install/) adds your callsign, name, city, radio and antenna and writes everything from Chrome
 or Edge. You need a USB-to-serial adapter, a Schottky diode and a 100 Ω resistor, because the USB-C port of the trainer
 only charges the battery. [Wiring and steps](docs/en/install.md).
 

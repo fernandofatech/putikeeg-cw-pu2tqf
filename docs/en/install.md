@@ -2,7 +2,7 @@
 
 > **The original firmware is lost.** The chip does not let anyone read its program, so no backup is possible, and no copy is published. Continue only if you accept that.
 
-The easiest way is the [installer on the site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/install/), which adds your callsign.
+The easiest way is the [installer on the site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/install/), which adds your callsign.
 
 ## Parts
 

@@ -1,11 +1,11 @@
 # CW Trainer do PU2TQF
 
-[English](README.md) · **[Site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/)** · [Curso grátis](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/course/) · [Instalar](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/install/) · [Wiki](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/wiki/)
+[English](README.md) · **[Site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/)** · [Curso grátis](https://firmware.moretes.com/putikeeg-cw-pu2tqf/course/) · [Instalar](https://firmware.moretes.com/putikeeg-cw-pu2tqf/install/) · [Wiki](https://firmware.moretes.com/putikeeg-cw-pu2tqf/wiki/)
 
 ![O treinador com o indicativo na tela](docs/social.png)
 
 Firmware novo para o PuTiKeeg CW Trainer (placa `CW_MINI_V2.0D`) que ensina código Morse do zero até o primeiro
-contato, em português e inglês. Ele também roda [no navegador](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/trainer/), então dá para experimentar antes de abrir
+contato, em português e inglês. Ele também roda [no navegador](https://firmware.moretes.com/putikeeg-cw-pu2tqf/trainer/), então dá para experimentar antes de abrir
 qualquer coisa.
 
 <p><img src="docs/screens/pt/home_continue.png" width="24%" alt="Tela inicial"> <img src="docs/screens/pt/listen_grid.png" width="24%" alt="Exercício de ouvir"> <img src="docs/screens/pt/qso_01.png" width="24%" alt="Contato simulado"> <img src="docs/screens/pt/game_world.png" width="24%" alt="Jogo volta ao mundo"></p>
@@ -26,7 +26,7 @@ qualquer coisa.
 
 ## Instalar
 
-O [instalador do site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/install/) coloca seu indicativo, nome, cidade, rádio e antena e grava tudo pelo Chrome ou
+O [instalador do site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/install/) coloca seu indicativo, nome, cidade, rádio e antena e grava tudo pelo Chrome ou
 Edge. Você precisa de um adaptador USB-serial, um diodo Schottky e um resistor de 100 Ω, porque a porta USB-C do
 treinador só carrega a bateria. [Ligação e passo a passo](docs/pt/install.md).
 

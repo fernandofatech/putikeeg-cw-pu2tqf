@@ -2,7 +2,7 @@
 
 > **O firmware original se perde.** O chip não permite ler o programa gravado, então não dá para fazer backup, e não existe cópia publicada. Só continue se aceitar isso.
 
-O jeito mais fácil é o [instalador do site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/install/), que grava com o seu indicativo.
+O jeito mais fácil é o [instalador do site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/install/), que grava com o seu indicativo.
 
 ## Material
 
