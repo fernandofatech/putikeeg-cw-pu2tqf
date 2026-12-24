@@ -1,0 +1,19 @@
+<title>[[Treinador no navegador||Trainer in the browser]]</title>
+<meta name="description" content="[[O firmware do CW Trainer rodando no navegador, com chave no teclado.||The CW Trainer firmware in your browser, with the keyboard as the key.]]">
+<main class="band"><div class="wrap hero">
+  <div>
+    <h1>[[O aparelho, sem o aparelho||The trainer, without the trainer]]</h1>
+    <p>[[É o mesmo programa que vai para a placa. O progresso fica guardado neste navegador.||It is the same program that goes to the board. Your progress stays in this browser.]]</p>
+    <div class="scroll"><table>
+      <tr><th>[[Tecla||Key]]</th><th>[[Faz||Does]]</th></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>[[Botões do meio||Middle buttons]]</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>[[Último botão (OK)||Last button (OK)]]</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>[[Primeiro botão (volta)||First button (back)]]</td></tr>
+      <tr><td><kbd>Z</kbd> [[e||and]] <kbd>X</kbd></td><td>[[Chave dupla: ponto e traço||Paddle: dit and dah]]</td></tr>
+      <tr><td>[[Espaço||Space]]</td><td>[[Chave reta||Straight key]]</td></tr>
+    </table></div>
+    <p>[[Quando ele pedir um ponto e um traço, use <kbd>Z</kbd> e <kbd>X</kbd> para chave dupla, ou toque curto e longo no espaço para chave reta.||When it asks for a dit and a dah, use <kbd>Z</kbd> and <kbd>X</kbd> for a paddle, or a short and a long press of the space bar for a straight key.]]</p>
+  </div>
+  <div class="device" id="device"></div>
+</div></main>
+<script type="module">import { mountDevice } from "{{assets}}/device.js"; mountDevice(document.querySelector("#device"));</script>

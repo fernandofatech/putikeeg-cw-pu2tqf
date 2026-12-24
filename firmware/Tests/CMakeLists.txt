@@ -80,12 +80,6 @@ add_library(eeprom_group STATIC ${EEPROM_SOURCES})
 target_include_directories(eeprom_group PUBLIC ${HOST_INCLUDE_DIRS})
 target_compile_definitions(eeprom_group PUBLIC ${TARGET_DEFINITIONS})
 
-set(PROGRESS_TEST_PATTERN "^test_(qa_)?progress")
-set(PROGRESS_SOURCES "${FIRMWARE_DIR}/src/progress/progress.c" "${FIRMWARE_DIR}/src/util/crc8.c")
-add_library(progress_group STATIC ${PROGRESS_SOURCES} ${EEPROM_SOURCES})
-target_include_directories(progress_group PUBLIC ${HOST_INCLUDE_DIRS})
-target_compile_definitions(progress_group PUBLIC ${TARGET_DEFINITIONS})
-
 set(SETTINGS_TEST_PATTERN "^test_(qa_)?settings")
 add_library(settings_group STATIC
     "${FIRMWARE_DIR}/src/settings/settings.c"
@@ -145,31 +139,6 @@ set(RNG_TEST_PATTERN "^test_(qa_)?rng")
 add_library(rng_group STATIC "${FIRMWARE_DIR}/src/util/rng.c")
 target_include_directories(rng_group PUBLIC ${HOST_INCLUDE_DIRS})
 
-# The Koch group also links the Morse table, so the tests can prove that every Koch character has a code.
-set(KOCH_TEST_PATTERN "^test_(qa_)?koch")
-set(KOCH_SOURCES
-    "${FIRMWARE_DIR}/src/koch/koch.c"
-    "${FIRMWARE_DIR}/src/koch/keyboard.c"
-    "${FIRMWARE_DIR}/src/util/rng.c")
-add_library(koch_group STATIC ${KOCH_SOURCES} "${FIRMWARE_DIR}/src/koch/koch_item.c" "${FIRMWARE_DIR}/src/cw/morse.c")
-target_include_directories(koch_group PUBLIC ${HOST_INCLUDE_DIRS})
-
-set(TRAINING_TEST_PATTERN "^test_(qa_)?training")
-# The callsign generator tests use the training group: it links callsign.c, callsign_portable.c, koch.c and rng.c.
-set(CALLSIGN_TEST_PATTERN "^test_(qa_)?callsign")
-add_library(training_group STATIC
-    "${FIRMWARE_DIR}/src/modes/training.c"
-    "${FIRMWARE_DIR}/src/callsign/callsign.c"
-    "${FIRMWARE_DIR}/src/callsign/callsign_portable.c"
-    ${KOCH_SOURCES}
-    "${FIRMWARE_DIR}/src/koch/koch_item.c"
-    ${PROGRESS_SOURCES}
-    ${EEPROM_SOURCES}
-    fakes/fake_tick.c
-    support/progress_fixture.c)
-target_include_directories(training_group PUBLIC ${HOST_INCLUDE_DIRS})
-target_compile_definitions(training_group PUBLIC ${TARGET_DEFINITIONS})
-
 # The player tests include cw/player_service.h and run the real sidetone for the envelope tests.
 set(PLAYER_TEST_PATTERN "^test_(qa_)?player")
 add_library(player_group STATIC
@@ -189,85 +158,48 @@ set(MORSE_TEST_PATTERN "^test_(qa_)?morse")
 add_library(morse_group STATIC "${FIRMWARE_DIR}/src/cw/morse.c")
 target_include_directories(morse_group PUBLIC ${HOST_INCLUDE_DIRS})
 
-set(FREE_INPUT_TEST_PATTERN "^test_(qa_)?free_input")
-add_library(free_input_group STATIC
-    "${FIRMWARE_DIR}/src/modes/free_input.c"
+# The app tests drive the real screens with button events. The keyer and the player are fakes.
+set(APP_TEST_PATTERN "^test_app")
+file(GLOB APP_SOURCES CONFIGURE_DEPENDS "${FIRMWARE_DIR}/src/app/*.c")
+add_library(app_group STATIC
+    ${APP_SOURCES}
     "${FIRMWARE_DIR}/src/cw/morse.c"
-    ${GFX_SOURCES}
-    fakes/fake_keyer.c
-    fakes/fake_sidetone.c
-    "${FIRMWARE_DIR}/src/settings/settings.c"
+    "${FIRMWARE_DIR}/src/cw/timing.c"
+    "${FIRMWARE_DIR}/src/util/rng.c"
     "${FIRMWARE_DIR}/src/util/crc8.c"
-    ${EEPROM_SOURCES}
+    "${FIRMWARE_DIR}/src/settings/settings.c"
     "${FIRMWARE_DIR}/src/buttons/buttons.c"
-    fakes/fake_tick.c
-    fakes/fake_delay.c
-    fakes/fake_lcd_pins.c
-    fakes/fake_button_pins.c)
-target_include_directories(free_input_group PUBLIC
-    ${HOST_INCLUDE_DIRS} "${FIRMWARE_DIR}/src/gfx" "${FIRMWARE_DIR}/src/settings")
-target_compile_definitions(free_input_group PUBLIC ${TARGET_DEFINITIONS})
-
-# The menu group also links the buttons, so the start-up tests run the real recovery window. The mode tests of
-# Receiving and Sending use the same group: their scenarios start from the menu (ui-ux.md section 9.4). Items come
-# from fake_koch_item.c (training_spec.md D-T18), free items from the real callsign.c (D-T98), the player and the
-# keyer are fakes.
-set(MENU_TEST_PATTERN "^test_(qa_)?menu")
-set(MODES_TEST_PATTERN "^test_(qa_)?(receiving|sending)")
-file(GLOB MENU_SOURCES CONFIGURE_DEPENDS "${FIRMWARE_DIR}/src/menu/menu*.c")
-add_library(menu_group STATIC
-    ${MENU_SOURCES}
-    "${FIRMWARE_DIR}/src/modes/free_input.c"
-    "${FIRMWARE_DIR}/src/modes/free_training.c"
-    "${FIRMWARE_DIR}/src/modes/receiving.c"
-    "${FIRMWARE_DIR}/src/modes/sending.c"
-    "${FIRMWARE_DIR}/src/modes/training.c"
-    "${FIRMWARE_DIR}/src/modes/training_screen.c"
-    "${FIRMWARE_DIR}/src/callsign/callsign.c"
-    "${FIRMWARE_DIR}/src/callsign/callsign_portable.c"
-    ${KOCH_SOURCES}
-    fakes/fake_koch_item.c
-    ${PROGRESS_SOURCES}
-    support/progress_fixture.c
-    "${FIRMWARE_DIR}/src/cw/morse.c"
+    ${GFX_SOURCES}
+    ${EEPROM_SOURCES}
     fakes/fake_keyer.c
     fakes/fake_player.c
-    ${GFX_SOURCES}
-    "${FIRMWARE_DIR}/src/settings/settings.c"
-    ${EEPROM_SOURCES}
+    fakes/fake_sidetone.c
+    fakes/fake_paddle_pins.c
     fakes/fake_lcd_contrast.c
     fakes/fake_backlight.c
-    fakes/fake_stats.c
-    fakes/fake_sidetone.c
-    "${FIRMWARE_DIR}/src/buttons/buttons.c"
+    fakes/fake_tick_elapsed.c
     fakes/fake_tick.c
     fakes/fake_delay.c
     fakes/fake_lcd_pins.c
     fakes/fake_button_pins.c)
-target_include_directories(menu_group PUBLIC
-    ${HOST_INCLUDE_DIRS} "${FIRMWARE_DIR}/src/menu" "${FIRMWARE_DIR}/src/modes" "${FIRMWARE_DIR}/src/gfx"
-    "${FIRMWARE_DIR}/src/settings" "${FIRMWARE_VERSION_INCLUDE_DIR}")
-# The version test reads the file at run time and compares it with FIRMWARE_VERSION.
-target_compile_definitions(menu_group PUBLIC ${TARGET_DEFINITIONS} FIRMWARE_VERSION_FILE="${FIRMWARE_VERSION_FILE}")
+target_include_directories(app_group PUBLIC
+    ${HOST_INCLUDE_DIRS} "${FIRMWARE_DIR}/src/app" "${FIRMWARE_DIR}/src/gfx" "${FIRMWARE_DIR}/src/settings"
+    "${FIRMWARE_VERSION_INCLUDE_DIR}")
+target_compile_definitions(app_group PUBLIC ${TARGET_DEFINITIONS})
 
 set(MODULE_TEST_PATTERNS
+    APP_TEST_PATTERN
     GFX_TEST_PATTERN EEPROM_TEST_PATTERN SETTINGS_TEST_PATTERN BUTTONS_TEST_PATTERN BACKLIGHT_TEST_PATTERN
-    MENU_TEST_PATTERN SIDETONE_TEST_PATTERN KEYER_TEST_PATTERN MORSE_TEST_PATTERN FREE_INPUT_TEST_PATTERN
-    TIMING_TEST_PATTERN RNG_TEST_PATTERN KOCH_TEST_PATTERN PROGRESS_TEST_PATTERN
-    PLAYER_TEST_PATTERN TRAINING_TEST_PATTERN CALLSIGN_TEST_PATTERN MODES_TEST_PATTERN)
+    SIDETONE_TEST_PATTERN KEYER_TEST_PATTERN MORSE_TEST_PATTERN
+    TIMING_TEST_PATTERN RNG_TEST_PATTERN
+    PLAYER_TEST_PATTERN)
+set(APP_TEST_PATTERN_LIBRARIES app_group)
 set(KEYER_TEST_PATTERN_LIBRARIES keyer_group)
 set(TIMING_TEST_PATTERN_LIBRARIES timing_group)
 set(RNG_TEST_PATTERN_LIBRARIES rng_group)
-set(KOCH_TEST_PATTERN_LIBRARIES koch_group)
-set(PROGRESS_TEST_PATTERN_LIBRARIES progress_group)
 set(PLAYER_TEST_PATTERN_LIBRARIES player_group)
-set(TRAINING_TEST_PATTERN_LIBRARIES training_group)
-set(CALLSIGN_TEST_PATTERN_LIBRARIES training_group)
 set(MORSE_TEST_PATTERN_LIBRARIES morse_group)
-set(FREE_INPUT_TEST_PATTERN_LIBRARIES free_input_group)
 set(SIDETONE_TEST_PATTERN_LIBRARIES sidetone_group)
-set(MENU_TEST_PATTERN_LIBRARIES menu_group)
-set(MODES_TEST_PATTERN_LIBRARIES menu_group)
 set(BACKLIGHT_TEST_PATTERN_LIBRARIES backlight_group)
 set(BUTTONS_TEST_PATTERN_LIBRARIES buttons_group)
 set(SETTINGS_TEST_PATTERN_LIBRARIES settings_group)

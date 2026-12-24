@@ -35,11 +35,13 @@ typedef uint8_t settings_id_t;
 #define SETTINGS_ID_RX_UNLIMITED 13U     /* RX Attempts: 0 gives 3 attempts, 1 unlimited */
 #define SETTINGS_ID_TX_UNLIMITED 14U     /* TX Attempts: 0 gives 3 attempts, 1 unlimited */
 #define SETTINGS_ID_TX_MARKER_HIDDEN 15U /* TX Char Marker: 0 On, 1 Off */
-#define SETTINGS_ID_COUNT 16U
+#define SETTINGS_ID_LANGUAGE 16U         /* 0 Portuguese, 1 English */
+#define SETTINGS_ID_COUNT 17U
 
 #define SETTINGS_KEY_STRAIGHT 0U
 #define SETTINGS_KEY_IAMBIC_A 1U
 #define SETTINGS_KEY_IAMBIC_B 2U
+#define SETTINGS_KEY_AUTO 3U /* app/keyin.c takes the detected key */
 
 #define SETTINGS_PROSIGN_PUNCTUATION 0U
 #define SETTINGS_PROSIGN_NAME 1U

@@ -225,3 +225,8 @@ Temporary Items
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/linux,macos,emacs,visualstudiocode,kicad,eclipse
+
+# Site
+site/_dist/
+site/assets/sim/
+__pycache__/

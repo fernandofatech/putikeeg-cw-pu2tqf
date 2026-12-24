@@ -1,0 +1,38 @@
+<title>[[Instalar no CW Trainer||Install on the CW Trainer]]</title>
+<meta name="description" content="[[Personalize com seu indicativo e grave o firmware no PuTiKeeg CW Trainer direto pelo navegador.||Add your callsign and write the firmware to the PuTiKeeg CW Trainer from the browser.]]">
+<main class="band"><div class="wrap">
+  <h1>[[Instalar com o seu indicativo||Install with your callsign]]</h1>
+  <p>[[Você vai precisar abrir o aparelho e ligar três fios. Leva uns 20 minutos na primeira vez.||You need to open the trainer and connect three wires. The first time takes about 20 minutes.]]</p>
+  <div class="warning"><h3>[[O firmware original se perde||The original firmware is lost]]</h3><p>[[O chip não deixa ler o que está gravado nele, então não existe backup e ninguém publicou uma cópia. Depois de gravar, não há volta para o original.||The chip does not let anyone read its program, so there is no backup and nobody published a copy. After the download there is no way back to the original.]]</p><p>[[A versão 1.0.0 passou nos testes do computador, mas ainda não foi confirmada num aparelho de verdade. Se você não quer ser dos primeiros, use o treinador do site por enquanto.||Version 1.0.0 passed the tests on the computer, but is not confirmed on a real trainer yet. If you do not want to be among the first, use the trainer on the site for now.]]</p></div>
+
+  <section class="sheet"><h2>[[1. Confira a placa||1. Check the board]]</h2>
+    <p>[[Abra o aparelho e procure <strong>CW_MINI_V2.0D</strong> escrito na placa. Este firmware foi feito para essa revisão. O instalador confere o chip antes de apagar qualquer coisa.||Open the trainer and look for <strong>CW_MINI_V2.0D</strong> on the board. This firmware is for that revision. The installer checks the chip before it erases anything.]]</p></section>
+
+  <section class="sheet"><h2>[[2. Ligue três fios||2. Connect three wires]]</h2>
+    <p>[[A porta USB-C do treinador só carrega a bateria. A gravação passa por quatro furos ao lado do conector da bateria, com um adaptador USB-serial.||The USB-C port of the trainer only charges the battery. The download goes through four pads next to the battery connector, with a USB-to-serial adapter.]]</p>
+    {{wiring}}
+    <p>[[O diodo e o resistor deixam o chip desligar por completo, que é quando ele aceita gravação. Não ligue o VCC: a energia vem da bateria do treinador.||The diode and the resistor let the chip switch off completely, which is when it accepts a download. Leave VCC open: the power comes from the battery of the trainer.]]</p></section>
+
+  <section class="sheet"><h2>[[3. Seus dados||3. Your data]]</h2><div class="split">
+    <form id="owner" class="form" autocomplete="off">
+      <label class="field">[[Indicativo||Callsign]]<input type="text" name="call" maxlength="10" placeholder="PU2TQF"></label>
+      <label class="field">[[Nome no ar||Name on the air]]<input type="text" name="name" maxlength="8" placeholder="NANDO"><small>[[Curto é melhor||Short is better]]</small></label>
+      <label class="field">[[Estado||State]]<input type="text" name="state" maxlength="4" placeholder="SP"></label>
+      <label class="field">QTH<input type="text" name="qth" maxlength="16" placeholder="SP BRAZIL"></label>
+      <label class="field">[[Zona CQ||CQ zone]]<input type="text" name="zone" maxlength="2" inputmode="numeric" placeholder="11"></label>
+      <label class="field">[[Rádio||Radio]]<input type="text" name="rig" maxlength="8" placeholder="20W"></label>
+      <label class="field">[[Antena||Antenna]]<input type="text" name="antenna" maxlength="10" placeholder="DIPOLE"></label>
+      <label class="field">[[Idioma||Language]]<select name="language"><option value="[[pt||en]]">[[Português||English]]</option><option value="[[en||pt]]">[[English||Português]]</option></select></label>
+    </form>
+    <div class="device" id="preview"></div></div>
+    <p><small>[[Os dados ficam só no seu navegador. Quem já usou este firmware troca o indicativo em Ajustes, porque o aparelho guarda o anterior.||The data stays in your browser. If the trainer already ran this firmware, change the callsign in Settings, because it keeps the old one.]]</small></p></section>
+
+  <section class="sheet"><h2>[[4. Grave||4. Install]]</h2>
+    <p>[[Deixe o treinador <strong>desligado</strong>, clique em instalar, escolha a porta do adaptador e só então ligue o treinador.||Keep the trainer <strong>off</strong>, press install, choose the port of the adapter and only then switch the trainer on.]]</p>
+    <label class="check"><input type="checkbox" id="agree"> [[Entendi que o firmware original será apagado e não pode ser recuperado.||I understand that the original firmware is erased and cannot be recovered.]]</label>
+    <p id="no-serial" hidden>[[Este navegador não acessa portas seriais. Use Chrome ou Edge num computador, ou baixe o arquivo e grave com o stcgal.||This browser cannot use serial ports. Use Chrome or Edge on a computer, or download the file and write it with stcgal.]]</p>
+    <div class="actions"><button class="primary" id="install" type="button">[[Instalar||Install]]</button><button class="quiet" id="cancel" type="button" hidden>[[Cancelar||Cancel]]</button><button class="quiet" id="download" type="button">[[Baixar o arquivo com meus dados||Download the file with my data]]</button></div>
+    <p id="status" role="status"></p><progress id="progress" max="1" value="0" hidden></progress>
+    <p>[[Deu errado? Veja a||Trouble? See the]] <a href="{{root}}wiki/help/">[[página de ajuda||help page]]</a>.</p></section>
+</div></main>
+<script type="module" src="{{assets}}/install.js"></script>

@@ -56,6 +56,8 @@ jobs:
 
       - run: firmware/build.sh
 
+      - run: python3 firmware/tools/check_stack.py firmware/build firmware/build/putikeeg_cw_trainer.mem
+
       - name: Write the memory report to the job summary
         run: |
           {

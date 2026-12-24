@@ -1,7 +1,21 @@
 # Release notes
 
 These notes list the changes of the custom firmware for the Putikeeg CW Trainer (board `CW_MINI_V2.0D`) that a
-user can see, hear or press. The [user manual](user_manual.md) tells you how to use the device.
+user can see, hear or press. The [wiki](en/start.md) tells you how to use the device.
+
+## Version 1.0.0
+
+First version of the PU2TQF fork. The hardware drivers, the keyer and the player stay from version 0.2.0. Everything
+that you see on the screen is new.
+
+**This version was tested on the computer only. Nobody ran it on a real trainer yet.**
+
+- Course with 20 lessons and four stages per lesson, in English and Portuguese.
+- Simulated contacts, Q codes, abbreviations, phonetic alphabet, country prefixes and courtesy words.
+- Four games, XP, ranks, medals and stars.
+- Automatic detection of a straight key, a paddle and the dit side.
+- Callsign, name, city, zone, radio and antenna of the owner, set by the web installer.
+- The learning levels and the menus of version 0.2.0 are gone. The settings record of the older versions is kept.
 
 ## Version 0.2.0 (in development)
 

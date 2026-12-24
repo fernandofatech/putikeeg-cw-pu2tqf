@@ -57,6 +57,19 @@ Source: `references/internal/sidetone_spec.md` sections 9 and 21, `references/in
 `.pre-commit-config.yaml` runs `reuse lint-file` and `clang-format` on each commit. Before you report a change as
 done, run `pre-commit run --files <changed files>`. Each new source file starts with the SPDX lines.
 
+## PU2TQF fork
+
+- `firmware/src/app/` replaced the menu, modes, Koch, progress and stats modules. The training and menu specs in
+  `references/internal/` describe the removed code. The sidetone, keyer and wiring documents still apply.
+- `content.c` is the only source of the course. `site/course_export.c` turns it into `course.json` for the site.
+- `identity_t` starts with the magic `CWTRNID1`. `site/assets/firmware.js` patches this block, so its layout and
+  `FIELDS` must change together.
+- The enter button and the tip of the key jack are the same contact (P3.2). A screen that reads the key must ignore the
+  press that opened it.
+- `site/build.sh` builds the site. `docs/pt` and `docs/en` are the wiki and need the same files. After a screen change,
+  run `test_app_flow <dir>` and `test_app_flow <dir> en`, then `site/make_docs_art.py`.
+- `site/test/stcgal_session.json` is a session of the real stcgal with a model of the chip (`make_fixture.py`).
+
 ## Documents
 
 Project documents in `references/internal/`:

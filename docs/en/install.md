@@ -1,0 +1,45 @@
+# Install on the trainer
+
+> **The original firmware is lost.** The chip does not let anyone read its program, so no backup is possible, and no copy is published. Continue only if you accept that.
+
+The easiest way is the [installer on the site](https://fernandofatech.github.io/putikeeg-cw-pu2tqf/en/install/), which adds your callsign.
+
+## Parts
+
+- USB-to-serial adapter (CH340, CP2102, FT232 or similar)
+- 1N5819 or BAT48 Schottky diode
+- 100 Ω resistor
+- Thin wires and a soldering iron, or test clips
+
+## Wiring
+
+![Wiring diagram](../wiring.en.svg)
+
+| Pad on the board | In the line | Adapter |
+|---|---|---|
+| `P3.0` | Diode, band toward the adapter | `TX` |
+| `P3.1` | 100 Ω resistor | `RX` |
+| `GND` | Plain wire | `GND` |
+| `VCC` | Do not connect | |
+
+![Wires on the board, photo of the original project](../fw_download.jpg)
+
+## From the browser
+
+1. Use Chrome or Edge on a computer.
+2. Keep the trainer off and the adapter in the USB port.
+3. Fill in your data, tick the warning and press **Install**.
+4. Choose the port of the adapter.
+5. Switch the trainer on when the page asks.
+6. Wait for "Done!" and switch the trainer off and on.
+
+## From the command line
+
+```sh
+pip install stcgal
+./firmware/flash.sh /dev/ttyUSB0
+```
+
+On macOS the port looks like `/dev/cu.usbserial-110`; on Windows, `COM3`. Switch the trainer on when `stcgal` says that it is waiting.
+
+If the download stops halfway, repeat it. The boot loader is in an area of the chip that cannot be erased.

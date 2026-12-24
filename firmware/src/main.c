@@ -6,14 +6,15 @@
 #include <8051.h>
 #include <stdint.h>
 
+#include "app/app.h"
+#include "app/identity.h"
+#include "app/store.h"
 #include "backlight/backlight.h"
 #include "buttons/buttons.h"
 #include "cw/keyer.h"
 #include "eeprom/eeprom.h"
 #include "gfx/gfx.h"
 #include "lcd/lcd.h"
-#include "menu/menu.h"
-#include "progress/progress.h"
 #include "settings/settings.h"
 #include "sidetone/sidetone.h"
 #include "tick/tick.h"
@@ -31,8 +32,10 @@ void main(void) {
   eeprom_init();
   /* The buttons are sampled first, so a recovery start never shows the stored contrast and backlight. */
   buttons_init();
-  (void)settings_load();
-  (void)progress_load();
+  if (settings_load() != SETTINGS_LOAD_OK) {
+    (void)settings_set(SETTINGS_ID_LANGUAGE, identity.language);
+  }
+  store_load();
   if (buttons_is_recovery_start()) {
     settings_use_display_defaults();
   }
@@ -42,10 +45,7 @@ void main(void) {
   lcd_set_contrast((uint8_t)settings_get(SETTINGS_ID_CONTRAST));
   backlight_init((uint8_t)settings_get(SETTINGS_ID_BACKLIGHT));
   gfx_init();
-  menu_init();
-  if (buttons_is_recovery_start()) {
-    menu_show_message(MENU_MESSAGE_DISPLAY_DEFAULTS);
-  }
+  app_init();
 
   for (;;) {
     for (event_count = 0U; event_count < MAIN_EVENTS_PER_PASS; ++event_count) {
@@ -53,12 +53,12 @@ void main(void) {
       if (event == BUTTON_EVENT_NONE) {
         break;
       }
-      menu_handle(event);
+      app_handle(event);
     }
-    menu_poll();
+    app_poll();
     sidetone_poll();
-    if (menu_needs_redraw()) {
-      menu_render();
+    if (app_needs_redraw()) {
+      app_render();
     }
     lcd_flush_step();
   }

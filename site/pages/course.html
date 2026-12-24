@@ -1,0 +1,17 @@
+<title>[[Curso de código Morse||Morse code course]]</title>
+<meta name="description" content="[[Curso grátis de código Morse no navegador, do zero ao primeiro contato. 20 aulas em português.||Free Morse code course in the browser, from zero to the first contact. 20 lessons.]]">
+<main class="band"><div class="wrap">
+  <h1>[[Curso de Morse||Morse course]]</h1>
+  <p>[[Nunca ouviu Morse? Existem só dois sons:||Never heard Morse? There are only two sounds:]] <button class="play" type="button" data-morse="E" style="margin:0">[[o ponto||the dit]] <span class="el dit"></span></button> [[e||and]] <button class="play" type="button" data-morse="T" style="margin:0">[[o traço||the dah]] <span class="el dah"></span></button>. [[Juntos, eles formam letras, como o||Together they make letters, such as]] <button class="play" type="button" data-morse="A" style="margin:0">A <span class="code"><i class="dit"></i><i class="dah"></i></span></button>. [[Dez minutos por dia rendem mais que duas horas no domingo.||Ten minutes a day beat two hours on Sunday.]]</p>
+  <p id="total"></p>
+  <div class="learn">
+    <aside><ol id="lessons"></ol>
+      <details><summary>[[Velocidade e tom||Speed and tone]]</summary><div class="sliders">
+        <label>[[Velocidade da letra||Letter speed]]: <output id="wpm-value"></output> [[PPM||WPM]]<input id="wpm" type="range" min="10" max="35"></label>
+        <label>[[Velocidade com espaços||Speed with spaces]]: <output id="eff-value"></output> [[PPM||WPM]]<input id="eff" type="range" min="5" max="35"></label>
+        <label>[[Tom||Tone]]: <output id="hz-value"></output> Hz<input id="hz" type="range" min="400" max="1000" step="10"></label>
+      </div></details></aside>
+    <div id="lesson" aria-live="polite"></div>
+  </div>
+</div></main>
+<script type="module">import "{{assets}}/course.js"; import "{{assets}}/reference.js";</script>

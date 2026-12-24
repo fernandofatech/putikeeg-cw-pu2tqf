@@ -13,6 +13,6 @@ cmake --build "${build_dir}" --parallel
 
 # Both steps run even when the first fails, so one report shows every failure.
 status=0
-ctest --test-dir "${build_dir}" --output-on-failure || status=1
+ctest --test-dir "${build_dir}" --output-on-failure --parallel 4 || status=1
 "${firmware_dir}/tools/check_asm.sh" --self-test || status=1
 exit "${status}"

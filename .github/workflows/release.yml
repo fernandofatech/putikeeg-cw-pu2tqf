@@ -68,8 +68,8 @@ jobs:
           docs_url="https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/docs"
           {
             echo
-            echo "To download the firmware into the trainer, read [the firmware download guide](${docs_url}/firmware_download.md)."
-            echo "To start to use the trainer, read [the quick guide](${docs_url}/quick_guide.md)."
+            echo "To download the firmware into the trainer, read [the firmware download guide](${docs_url}/en/install.md)."
+            echo "To start to use the trainer, read [the wiki](${docs_url}/en/start.md)."
           } >> release_body.md
 
       - name: Create the release
