@@ -14,6 +14,8 @@ A caixa diz `DC 5V` e é isso mesmo. No esquema, os contatos de dados da USB-C n
 
 ## Ligação
 
+> **Correção: só encaixar fios em `P3.0` e `P3.1` não basta.** Na placa `CW_MINI_V2.0D`, esses dois furos passam por dois lugares que vêm vazios de fábrica, um marcado `100` e outro de diodo. Sem peças ali, os furos não chegam ao chip. Solde o resistor de 100 Ω e o diodo **nesses lugares**, com a faixa do diodo para o lado dos furos. Depois ligue os furos direto ao adaptador, sem outras peças no caminho.
+
 ![Ligação do treinador com a ESP32](../wiring-esp32.pt.svg)
 
 | Treinador | No caminho | ESP32 |

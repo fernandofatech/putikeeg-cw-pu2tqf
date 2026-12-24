@@ -14,6 +14,8 @@ O jeito mais fácil é o [instalador do site](https://firmware.moretes.com/putik
 
 ## Ligação
 
+> **Correção: só encaixar fios em `P3.0` e `P3.1` não basta.** Na placa `CW_MINI_V2.0D`, esses dois furos passam por dois lugares que vêm vazios de fábrica, um marcado `100` e outro de diodo. Sem peças ali, os furos não chegam ao chip. Solde o resistor de 100 Ω e o diodo **nesses lugares**, com a faixa do diodo para o lado dos furos. Depois ligue os furos direto ao adaptador, sem outras peças no caminho.
+
 ![Esquema de ligação](../wiring.pt.svg)
 
 | Furo da placa | No caminho | Adaptador |

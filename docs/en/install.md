@@ -14,6 +14,8 @@ The easiest way is the [installer on the site](https://firmware.moretes.com/puti
 
 ## Wiring
 
+> **Correction: wires in `P3.0` and `P3.1` alone are not enough.** On the `CW_MINI_V2.0D` board these two pads go through two places that come empty from the factory, one marked `100` and one for a diode. Without parts there, the pads do not reach the chip. Solder the 100 Ω resistor and the diode **in those places**, with the diode band toward the pads. Then connect the pads straight to the adapter, with no other parts in the line.
+
 ![Wiring diagram](../wiring.en.svg)
 
 | Pad on the board | In the line | Adapter |
