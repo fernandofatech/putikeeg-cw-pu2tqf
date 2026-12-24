@@ -6,26 +6,33 @@ O jeito mais fácil é o [instalador do site](https://firmware.moretes.com/putik
 
 ## Material
 
-- Adaptador USB-serial (CH340, CP2102, FT232 ou parecido)
+- Adaptador USB-serial de 3,3 V (CH340, CP2102, FT232 ou parecido)
 - Diodo Schottky 1N5819 ou BAT48
 - Resistor de 100 Ω
+- Ferro de solda e três fios
 - Sem adaptador? Veja como [usar uma ESP32](esp32.md)
-- Fios finos e ferro de solda, ou garras de teste
 
 ## Ligação
 
-> **Correção: só encaixar fios em `P3.0` e `P3.1` não basta.** Na placa `CW_MINI_V2.0D`, esses dois furos passam por dois lugares que vêm vazios de fábrica, um marcado `100` e outro de diodo. Sem peças ali, os furos não chegam ao chip. Solde o resistor de 100 Ω e o diodo **nesses lugares**, com a faixa do diodo para o lado dos furos. Depois ligue os furos direto ao adaptador, sem outras peças no caminho.
-
 ![Esquema de ligação](../wiring.pt.svg)
 
-| Furo da placa | No caminho | Adaptador |
-|---|---|---|
-| `P3.0` | Diodo, com a faixa virada para o adaptador | `TX` |
-| `P3.1` | Resistor de 100 Ω | `RX` |
-| `GND` | Fio direto | `GND` |
-| `VCC` | Não ligar | |
+1. Solte a bateria.
+2. Ache os dois lugares vazios ao lado dos furos `VCC`, `GND`, `P3.0` e `P3.1`. Um está marcado `100 Ω` e o outro `D1`.
+3. Solde o resistor no `100 Ω` e o diodo no `D1`, com a faixa para o lado dos furos.
+4. Ligue os três fios.
 
-![Fios na placa, foto do projeto original](../fw_download.jpg)
+| Furo da placa | Adaptador |
+|---|---|
+| `P3.0` | `TX` |
+| `P3.1` | `RX` |
+| `GND` | `GND` |
+| `VCC` | Não ligar |
+
+**Não pule as duas peças.** De fábrica esses lugares vêm vazios, e sem nada ali os furos `P3.0` e `P3.1` não chegam ao chip. O diodo também impede que o adaptador mantenha o chip aceso com o treinador desligado.
+
+Esta foto do projeto original mostra as peças no lugar. O autor soldou os fios nelas em vez de usar os furos.
+
+![Resistor e diodo soldados na placa, foto do projeto original](../fw_download.jpg)
 
 ## Pelo navegador
 

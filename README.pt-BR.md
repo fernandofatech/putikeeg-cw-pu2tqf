@@ -10,9 +10,13 @@ qualquer coisa.
 
 <p><img src="docs/screens/pt/home_continue.png" width="24%" alt="Tela inicial"> <img src="docs/screens/pt/listen_grid.png" width="24%" alt="Exercício de ouvir"> <img src="docs/screens/pt/qso_01.png" width="24%" alt="Contato simulado"> <img src="docs/screens/pt/game_world.png" width="24%" alt="Jogo volta ao mundo"></p>
 
+> [!NOTE]
+> **Projeto concluído, versão 1.0.0.** Gravado e testado num aparelho de verdade em 24/12/2026: tela, som, chave reta e
+> chave dupla.
+
 > [!WARNING]
 > **O firmware original não pode ser recuperado.** O chip não deixa ler o que está gravado, então não existe backup.
-> A versão 1.0.0 passou em todos os testes no computador, mas **ainda não rodou num aparelho de verdade**.
+> Só grave se aceitar isso.
 
 ## O que ele faz
 
@@ -27,8 +31,10 @@ qualquer coisa.
 ## Instalar
 
 O [instalador do site](https://firmware.moretes.com/putikeeg-cw-pu2tqf/install/) coloca seu indicativo, nome, cidade, rádio e antena e grava tudo pelo Chrome ou
-Edge. Você precisa de um adaptador USB-serial, um diodo Schottky e um resistor de 100 Ω, porque a porta USB-C do
-treinador só carrega a bateria. [Ligação e passo a passo](docs/pt/install.md).
+Edge. Você precisa de um adaptador USB-serial e de soldar um diodo Schottky e um resistor de 100 Ω em dois lugares vazios
+da placa, porque a porta USB-C do treinador só carrega a bateria. [Ligação e passo a passo](docs/pt/install.md).
+
+Sem adaptador, [uma placa ESP32 comum resolve](docs/pt/esp32.md). Foi assim que gravamos o primeiro aparelho.
 
 ## Personalizar
 

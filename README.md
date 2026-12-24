@@ -10,9 +10,13 @@ anything.
 
 <p><img src="docs/screens/en/home_continue.png" width="24%" alt="Home screen"> <img src="docs/screens/en/listen_grid.png" width="24%" alt="Listening exercise"> <img src="docs/screens/en/qso_01.png" width="24%" alt="Simulated contact"> <img src="docs/screens/en/game_world.png" width="24%" alt="Around the world game"></p>
 
+> [!NOTE]
+> **Project complete, version 1.0.0.** Written to a real trainer and tested on 2026-12-24: screen, sound, straight key
+> and paddle.
+
 > [!WARNING]
 > **The original firmware cannot be recovered.** The chip does not let anyone read its program, so there is no backup.
-> Version 1.0.0 passed all tests on the computer, but **nobody ran it on a real trainer yet**.
+> Continue only if you accept that.
 
 ## What it does
 
@@ -27,8 +31,10 @@ anything.
 ## Install
 
 The [web installer](https://firmware.moretes.com/putikeeg-cw-pu2tqf/en/install/) adds your callsign, name, city, radio and antenna and writes everything from Chrome
-or Edge. You need a USB-to-serial adapter, a Schottky diode and a 100 Ω resistor, because the USB-C port of the trainer
-only charges the battery. [Wiring and steps](docs/en/install.md).
+or Edge. You need a USB-to-serial adapter, and you solder a Schottky diode and a 100 Ω resistor in two empty places
+of the board, because the USB-C port of the trainer only charges the battery. [Wiring and steps](docs/en/install.md).
+
+No adapter? [A common ESP32 board does the job](docs/en/esp32.md). We wrote the first trainer that way.
 
 ## Customize
 

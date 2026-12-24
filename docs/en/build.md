@@ -34,4 +34,4 @@ STC8H3K64S2: 60 KB of program, 3 KB of external RAM and 256 bytes of internal RA
 - The whole firmware runs end to end, with measured sound timing.
 - The browser installer sends the same bytes as `stcgal`.
 
-Sound, contrast and battery need the real trainer. If you test it, please report the result in an [issue](https://github.com/fernandofatech/putikeeg-cw-pu2tqf/issues).
+Version 1.0.0 was confirmed on a real trainer on 2026-12-24: screen, sound, straight key and paddle. Battery life is not measured yet. If you test yours, please report the result in an [issue](https://github.com/fernandofatech/putikeeg-cw-pu2tqf/issues).

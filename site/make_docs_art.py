@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Fernando Azevedo PU2TQF
 # SPDX-License-Identifier: BSD-3-Clause
-"""Updates docs/screens and docs/wiring.*.svg. Usage: make_docs_art.py <pbm-dir-pt> <pbm-dir-en>
+"""Updates docs/screens. Usage: make_docs_art.py <pbm-dir-pt> <pbm-dir-en>
 
 The PBM screens come from test_app_flow. Only the screens that a page uses are kept.
 """
@@ -16,5 +16,4 @@ for key, source in zip(("pt", "en"), sys.argv[1:3]):
         for name in used: shutil.copy(pathlib.Path(source) / f"{name}.pbm", work)
         subprocess.run([sys.executable, ROOT / "firmware/tools/screens.py", work, target, "4"], check=True)
     i = ("pt", "en").index(key) + 1
-    (ROOT / f"docs/wiring.{key}.svg").write_text(re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", lambda m: m[i], (ROOT / "site/pages/wiring.svg").read_text()))
 print(len(used), "screens")

@@ -6,26 +6,33 @@ The easiest way is the [installer on the site](https://firmware.moretes.com/puti
 
 ## Parts
 
-- USB-to-serial adapter (CH340, CP2102, FT232 or similar)
+- 3.3 V USB-to-serial adapter (CH340, CP2102, FT232 or similar)
 - 1N5819 or BAT48 Schottky diode
 - 100 Ω resistor
+- Soldering iron and three wires
 - No adapter? See how to [use an ESP32](esp32.md)
-- Thin wires and a soldering iron, or test clips
 
 ## Wiring
 
-> **Correction: wires in `P3.0` and `P3.1` alone are not enough.** On the `CW_MINI_V2.0D` board these two pads go through two places that come empty from the factory, one marked `100` and one for a diode. Without parts there, the pads do not reach the chip. Solder the 100 Ω resistor and the diode **in those places**, with the diode band toward the pads. Then connect the pads straight to the adapter, with no other parts in the line.
-
 ![Wiring diagram](../wiring.en.svg)
 
-| Pad on the board | In the line | Adapter |
-|---|---|---|
-| `P3.0` | Diode, band toward the adapter | `TX` |
-| `P3.1` | 100 Ω resistor | `RX` |
-| `GND` | Plain wire | `GND` |
-| `VCC` | Do not connect | |
+1. Disconnect the battery.
+2. Find the two empty places next to the pads `VCC`, `GND`, `P3.0` and `P3.1`. One has the mark `100 Ω`, the other `D1`.
+3. Solder the resistor in `100 Ω` and the diode in `D1`, with the band toward the pads.
+4. Connect the three wires.
 
-![Wires on the board, photo of the original project](../fw_download.jpg)
+| Pad on the board | Adapter |
+|---|---|
+| `P3.0` | `TX` |
+| `P3.1` | `RX` |
+| `GND` | `GND` |
+| `VCC` | Do not connect |
+
+**Do not skip the two parts.** These places come empty from the factory, and without parts there the pads `P3.0` and `P3.1` do not reach the chip. The diode also stops the adapter from feeding the chip while the trainer is off.
+
+This photo of the original project shows the parts in place. Its author soldered the wires to the parts and did not use the pads.
+
+![Resistor and diode soldered on the board, photo of the original project](../fw_download.jpg)
 
 ## From the browser
 

@@ -34,4 +34,4 @@ STC8H3K64S2: 60 KB de programa, 3 KB de RAM externa e 256 bytes de RAM interna. 
 - O firmware inteiro roda de ponta a ponta, com os tempos do som medidos.
 - O gravador do navegador manda os mesmos bytes que o `stcgal`.
 
-Som, contraste e bateria só se confirmam no aparelho. Se testar, conte o resultado numa [issue](https://github.com/fernandofatech/putikeeg-cw-pu2tqf/issues).
+Em 24/12/2026 a versão 1.0.0 foi confirmada num aparelho: tela, som, chave reta e chave dupla. A duração da bateria ainda não foi medida. Se testar no seu, conte o resultado numa [issue](https://github.com/fernandofatech/putikeeg-cw-pu2tqf/issues).
